@@ -40,7 +40,7 @@ const classSwitch = (label = "Araç sınıfı") => `
     ${classes.map((c, i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-class="${c.id}"><span class="full">${c.name}</span><span class="short">${c.short}</span></button>`).join("")}
   </div>`;
 
-const head = ({ title, description, path }) => `<!doctype html>
+const head = ({ title, description, path, preload = "" }) => `<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -56,7 +56,7 @@ const head = ({ title, description, path }) => `<!doctype html>
 <link rel="icon" href="${u("/brand/favicon.svg")}" type="image/svg+xml">
 <link rel="preload" href="${u("/fonts/archivo-var.woff2")}" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Archivo";src:url("${u("/fonts/archivo-var.woff2")}") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}</style>
-<link rel="stylesheet" href="${css}">
+${preload}<link rel="stylesheet" href="${css}">
 <script>document.documentElement.className="js"</script>
 </head>
 <body data-page="${path}">
@@ -167,6 +167,9 @@ const home = () => `${head({
   title: `${brand.name} | Maslak'ta yıkama, pasta cila, seramik, PPF`,
   description: "Maslak'ta köpüklü el yıkama, detaylı iç temizlik, pasta cila, seramik kaplama, PPF ve cam filmi. Fiyatı ve süresi baştan belli. Konsept çalışma.",
   path: "home",
+  preload: `<link rel="preload" as="image" href="${u("/media/hero-l.webp")}" media="(min-width: 760px)">
+<link rel="preload" as="image" href="${u("/media/hero-p.webp")}" media="(max-width: 759.98px)">
+`,
 })}
 ${header(true)}
 <main id="icerik">
