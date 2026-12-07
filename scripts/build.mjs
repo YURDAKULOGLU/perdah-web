@@ -204,6 +204,7 @@ ${header(true)}
       <p class="def-term">perdah</p>
       <p class="def-gram">isim</p>
       <p class="def-mean">Parlatma, cila. Bir işin son ve en ince katı.</p>
+      <div class="def-tube" aria-hidden="true">${video("yansima")}</div>
     </div>
     <div class="def-body" data-reveal>
       <p class="big">2016'dan beri Maslak'ta arabalara bakıyoruz. Yıkarken de, film kaplarken de sıra aynı: önce bakar ve ölçeriz, sonra dokunuruz.</p>
@@ -297,21 +298,19 @@ ${header(true)}
 </section>
 
 ${reels.length ? `<section class="reels">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div>
-        <p class="eyebrow">Reels</p>
-        <h2 class="h2">Sesini açın</h2>
-      </div>
-      <div class="sec-side"><p>Atölyeden kısa filmler. Suyun, köpüğün ve makinenin sesi bizim reklamımız.</p></div>
+  <div class="wrap reels-grid">
+    <div class="reels-copy" data-reveal>
+      <p class="eyebrow">Reels</p>
+      <h2 class="h2">Sesini açın</h2>
+      <p class="lede">Atölyeden kısa filmler. Suyun, köpüğün ve makinenin sesi bizim reklamımız.</p>
     </div>
-  </div>
-  <div class="reels-rail">
-    ${reels.map((r) => `<figure class="reel" data-reel data-reveal>
-      <video playsinline preload="none" poster="${media(`reel-${r.slug}.webp`)}" data-reel-src="${media(`reel-${r.slug}.mp4`)}"></video>
-      <button class="reel-play" type="button" aria-label="${esc(r.title)}: oynat">${icon.play}</button>
-      <figcaption><b>${r.title}</b><span>${r.note}</span></figcaption>
-    </figure>`).join("")}
+    <div class="reels-rail">
+      ${reels.map((r) => `<figure class="reel" data-reel data-reveal>
+        <video playsinline preload="none" poster="${media(`reel-${r.slug}.webp`)}" data-reel-src="${media(`reel-${r.slug}.mp4`)}"></video>
+        <button class="reel-play" type="button" aria-label="${esc(r.title)}: oynat">${icon.play}</button>
+        <figcaption><b>${r.title}</b><span>${r.note}</span></figcaption>
+      </figure>`).join("")}
+    </div>
   </div>
 </section>` : ""}
 

@@ -219,7 +219,10 @@ export const gallery = [
 ];
 
 // Reels: web copies of the piece's films (media/reel-<slug>.mp4 + .webp). Empty list = no section.
-export const reels = [];
+export const reels = [
+  { slug: "yikama", title: "Köpüklü el yıkama", note: "Yedi adımda, elde" },
+  { slug: "pasta-cila", title: "Pasta cila", note: "Aynı boya, bir gün sonra" },
+];
 
 export const faq = [
   ["Randevusuz gelebilir miyim?", "Yıkama için evet. Sıra varsa beklersiniz, iş 45 dakika sürer. Diğer işlemler kabin ayırdığımız için randevuyla."],
