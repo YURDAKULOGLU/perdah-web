@@ -218,6 +218,9 @@ export const gallery = [
   { src: "g-far", alt: "Köpük içinde siyah bir otomobilin farı", span: "" },
 ];
 
+// Reels: web copies of the piece's films (media/reel-<slug>.mp4 + .webp). Empty list = no section.
+export const reels = [];
+
 export const faq = [
   ["Randevusuz gelebilir miyim?", "Yıkama için evet. Sıra varsa beklersiniz, iş 45 dakika sürer. Diğer işlemler kabin ayırdığımız için randevuyla."],
   ["Aracımı siz alıp getiriyor musunuz?", "Sarıyer, Beşiktaş ve Şişli'de detaylı işlemler için aracı kapınızdan alıp aynı yere teslim ediyoruz. Ücreti yok."],

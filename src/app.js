@@ -56,6 +56,21 @@
   }, { rootMargin: "240px 0px" });
   $$("video[data-src]").forEach((v) => loops.observe(v));
 
+  // ---- reels: tap to play with sound, one at a time
+  const reelEls = $$("[data-reel]");
+  reelEls.forEach((el) => {
+    const v = $("video", el), btn = $("button", el);
+    const stop = () => { v.pause(); el.classList.remove("is-playing"); };
+    btn.addEventListener("click", () => {
+      if (!v.paused) return stop();
+      reelEls.forEach((o) => { if (o !== el) { $("video", o).pause(); o.classList.remove("is-playing"); } });
+      if (!v.src) v.src = v.dataset.reelSrc;
+      v.play().then(() => el.classList.add("is-playing")).catch(() => {});
+    });
+    v.addEventListener("ended", () => { v.currentTime = 0; stop(); });
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused) stop(); }, { threshold: 0.2 }).observe(el);
+  });
+
   // ---- vehicle class: one choice, every price follows
   const fmt = (n) => Number(n).toLocaleString("tr-TR");
   const ids = ["a", "b", "c"];

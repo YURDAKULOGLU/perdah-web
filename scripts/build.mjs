@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { brand, classes, services, membership, steps, gallery, faq, tl } from "../src/data.mjs";
+import { brand, classes, services, membership, steps, gallery, reels, faq, tl } from "../src/data.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "out");
@@ -19,6 +19,8 @@ const asset = (name) => {
   writeFileSync(join(out, name), body);
   return u(`/${name}?v=${createHash("sha1").update(body).digest("hex").slice(0, 8)}`);
 };
+// Media carry a content hash in the address, so a changed file is never served from an old cache.
+const media = (file) => u(`/media/${file}?v=${createHash("sha1").update(readFileSync(join(root, "public/media", file))).digest("hex").slice(0, 8)}`);
 const css = asset("styles.css");
 const js = asset("app.js");
 
@@ -29,11 +31,12 @@ const tel = `tel:+${digits(brand.phone)}`;
 const icon = {
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.800l4.500-1.200A8.800 8.800 0 1 0 12 3.200Z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/><path d="M9.300 8.700c-.400 1.200.400 2.900 1.800 4.300s3.100 2.200 4.300 1.800" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.500 6.500 18 12l-5.500 5.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.500z" fill="currentColor"/></svg>',
   plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg>',
 };
 
 const video = (name, cls = "", attrs = "") =>
-  `<video class="${cls}" muted loop playsinline preload="none" poster="${u(`/media/${name}.webp`)}" data-src="${u(`/media/${name}.mp4`)}" ${attrs}></video>`;
+  `<video class="${cls}" muted loop playsinline preload="none" poster="${media(`${name}.webp`)}" data-src="${media(`${name}.mp4`)}" ${attrs}></video>`;
 const price = (prices, cls = "") => `<span class="price ${cls}"><span data-price="${prices.join(",")}">${tl(prices[0])}</span> TL</span>`;
 const classSwitch = (label = "Araç sınıfı") => `
   <div class="seg" role="radiogroup" aria-label="${label}" data-class-switch>
@@ -167,8 +170,8 @@ const home = () => `${head({
   title: `${brand.name} | Maslak'ta yıkama, pasta cila, seramik, PPF`,
   description: "Maslak'ta köpüklü el yıkama, detaylı iç temizlik, pasta cila, seramik kaplama, PPF ve cam filmi. Fiyatı ve süresi baştan belli. Konsept çalışma.",
   path: "home",
-  preload: `<link rel="preload" as="image" href="${u("/media/hero-l.webp")}" media="(min-width: 760px)">
-<link rel="preload" as="image" href="${u("/media/hero-p.webp")}" media="(max-width: 759.98px)">
+  preload: `<link rel="preload" as="image" href="${media("hero-l.webp")}" media="(min-width: 760px)">
+<link rel="preload" as="image" href="${media("hero-p.webp")}" media="(max-width: 759.98px)">
 `,
 })}
 ${header(true)}
@@ -176,7 +179,7 @@ ${header(true)}
 
 <section class="hero" data-hero>
   <div class="hero-media">
-    <video muted loop playsinline preload="none" poster="${u("/media/hero-l.webp")}" data-hero-video data-l="${u("/media/hero-l.mp4")}" data-p="${u("/media/hero-p.mp4")}" data-poster-p="${u("/media/hero-p.webp")}"></video>
+    <video muted loop playsinline preload="none" poster="${media("hero-l.webp")}" data-hero-video data-l="${media("hero-l.mp4")}" data-p="${media("hero-p.mp4")}" data-poster-p="${media("hero-p.webp")}"></video>
   </div>
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
@@ -293,6 +296,25 @@ ${header(true)}
   </div>
 </section>
 
+${reels.length ? `<section class="reels">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="eyebrow">Reels</p>
+        <h2 class="h2">Sesini açın</h2>
+      </div>
+      <div class="sec-side"><p>Atölyeden kısa filmler. Suyun, köpüğün ve makinenin sesi bizim reklamımız.</p></div>
+    </div>
+  </div>
+  <div class="reels-rail">
+    ${reels.map((r) => `<figure class="reel" data-reel data-reveal>
+      <video playsinline preload="none" poster="${media(`reel-${r.slug}.webp`)}" data-reel-src="${media(`reel-${r.slug}.mp4`)}"></video>
+      <button class="reel-play" type="button" aria-label="${esc(r.title)}: oynat">${icon.play}</button>
+      <figcaption><b>${r.title}</b><span>${r.note}</span></figcaption>
+    </figure>`).join("")}
+  </div>
+</section>` : ""}
+
 <section class="gal">
   <div class="wrap">
     <div class="sec-head" data-reveal>
@@ -303,7 +325,7 @@ ${header(true)}
       <div class="sec-side"><p>Üç kapalı kabin, yukarıdan soğuk ışık. Boyadaki her iz o ışıkta görünür, biz de o ışıkta çalışırız.</p></div>
     </div>
     <div class="gal-grid">
-      ${gallery.map((g) => `<figure class="gal-i ${g.span}" data-reveal>${g.video ? video(g.src, "", `aria-label="${esc(g.alt)}"`) : `<img src="${u(`/media/${g.src}.webp`)}" alt="${esc(g.alt)}" loading="lazy" decoding="async">`}</figure>`).join("")}
+      ${gallery.map((g) => `<figure class="gal-i ${g.span}" data-reveal>${g.video ? video(g.src, "", `aria-label="${esc(g.alt)}"`) : `<img src="${media(`${g.src}.webp`)}" alt="${esc(g.alt)}" loading="lazy" decoding="async">`}</figure>`).join("")}
     </div>
     <p class="fine gal-note">Görüntüler temsilîdir.</p>
   </div>
