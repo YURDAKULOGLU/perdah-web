@@ -209,7 +209,8 @@ section { position: relative; }
 
 /* faq */
 .faq { padding-block: clamp(72px, 9vw, 140px); }
-.faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.faq .h2 { font-size: clamp(1.9rem, 3.3vw, 3.3rem); }
+.faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .faq .btn { margin-top: 28px; }
 .faq details { border-top: 1px solid rgba(12, 13, 15, .2); }
 .faq details:last-child { border-bottom: 1px solid rgba(12, 13, 15, .2); }

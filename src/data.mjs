@@ -222,6 +222,7 @@ export const gallery = [
 export const reels = [
   { slug: "yikama", title: "Köpüklü el yıkama", note: "Yedi adımda, elde" },
   { slug: "pasta-cila", title: "Pasta cila", note: "Aynı boya, bir gün sonra" },
+  { slug: "uyelik", title: "Perdah Üyelik", note: "Ayda dört yıkama, tek fiyat" },
 ];
 
 export const faq = [
