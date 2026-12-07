@@ -1,0 +1,11 @@
+{
+  "name": "Perdah Oto Bakım",
+  "role": { "tr": "Konsept çalışma · web sitesi, Reels, reklam seti", "en": "Concept work · website, Reels, ad set" },
+  "detail": {
+    "tr": "İstanbul'da uydurma bir oto bakım atölyesi için baştan sona kurulan marka: isim, logo, fiyatlı bakım menüsü, araç sınıfına göre değişen fiyatlar, üyelik ve WhatsApp'ta hazır gelen randevu mesajı.",
+    "en": "A brand built end to end for an invented car care workshop in Istanbul: name, logo, a priced service menu that follows the vehicle class, a membership, and a booking message that arrives ready in WhatsApp."
+  },
+  "shot": "showcase/shot.webp",
+  "logo": "showcase/logo.svg",
+  "plate": "dark"
+}
