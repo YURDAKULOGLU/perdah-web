@@ -3,21 +3,30 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const desktop = matchMedia("(min-width: 1101px)");
+  const phone = matchMedia("(max-width: 760px)");
+  const pointer = matchMedia("(hover: hover)");
 
   // ---- header
   const hd = $("[data-hd]");
   const onScroll = () => hd.classList.toggle("is-solid", scrollY > 40);
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  const burger = $("[data-burger]"), nav = $("[data-nav]");
+  const burgers = $$("[data-burger]"), nav = $("[data-nav]"), dock = $("[data-dock]");
+  let navOpen = false, placeDock = () => {};
   const setNav = (open) => {
+    navOpen = open;
     nav.classList.toggle("is-open", open);
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+    burgers.forEach((b) => {
+      b.setAttribute("aria-expanded", String(open));
+      b.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+    });
+    document.documentElement.classList.toggle("nav-open", open);
     document.body.style.overflow = open ? "hidden" : "";
+    placeDock();
   };
-  burger.addEventListener("click", () => setNav(burger.getAttribute("aria-expanded") !== "true"));
+  burgers.forEach((b) => b.addEventListener("click", () => setNav(!navOpen)));
   nav.addEventListener("click", (e) => e.target.closest("a") && setNav(false));
+  if (dock) dock.addEventListener("click", (e) => e.target.closest("a") && setNav(false));
   addEventListener("keydown", (e) => e.key === "Escape" && setNav(false));
 
   // ---- hero: the lights come on when the film is ready
@@ -48,9 +57,10 @@
     for (const e of entries) {
       const v = e.target;
       if (e.isIntersecting) {
-        if (!v.src) v.src = v.dataset.src;
         v.dataset.vis = "1";
-        if (!calm && v.dataset.hold !== "1") v.play().catch(() => {});
+        if (v.dataset.hold === "1") continue;
+        if (!v.src) v.src = v.dataset.src;
+        if (!calm) v.play().catch(() => {});
       } else { v.dataset.vis = ""; v.pause(); }
     }
   }, { rootMargin: "240px 0px" });
@@ -103,7 +113,7 @@
   }));
 
   // ---- menu: the stage shows the row you are on
-  const rows = $$("[data-row]"), stage = $$("[data-stage-item]");
+  const rows = $$("[data-row]"), stage = $$("[data-stage-item]"), pin = $("[data-menu-pin]");
   let hovering = false;
   const showRow = (i) => {
     rows.forEach((r, k) => r.classList.toggle("is-on", k === i));
@@ -111,25 +121,36 @@
       s.classList.toggle("is-on", k === i);
       const v = $("video", s);
       v.dataset.hold = k === i ? "" : "1";
-      if (k === i) { if (v.dataset.vis === "1" && !calm) v.play().catch(() => {}); } else v.pause();
+      if (k !== i) return v.pause();
+      if (v.dataset.vis !== "1") return;
+      if (!v.src) v.src = v.dataset.src;
+      if (!calm) v.play().catch(() => {});
     });
   };
   if (rows.length) {
     showRow(0);
     rows.forEach((r, i) => {
-      r.addEventListener("mouseenter", () => { hovering = true; showRow(i); });
+      r.addEventListener("mouseenter", () => { if (pointer.matches) { hovering = true; showRow(i); } });
       r.addEventListener("focusin", () => showRow(i));
     });
     $("[data-menu]").addEventListener("mouseleave", () => { hovering = false; });
     let tick = false;
     addEventListener("scroll", () => {
-      if (tick || hovering || !desktop.matches) return;
+      if (tick || hovering || !(desktop.matches || phone.matches)) return;
       tick = true;
       requestAnimationFrame(() => {
         tick = false;
-        const mid = innerHeight * 0.46;
+        // on a phone the film is pinned above the list: the row just under it is the one shown
         let best = 0, dist = Infinity;
-        rows.forEach((r, i) => { const b = r.getBoundingClientRect(); const d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < dist) { dist = d; best = i; } });
+        if (phone.matches) {
+          // the film is pinned above the list: the first row still clear of it is the one shown
+          const edge = pin.getBoundingClientRect().bottom + 30;
+          best = rows.findIndex((r) => r.getBoundingClientRect().bottom > edge);
+          if (best < 0) best = rows.length - 1;
+        } else {
+          const mid = innerHeight * 0.46;
+          rows.forEach((r, i) => { const b = r.getBoundingClientRect(); const d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < dist) { dist = d; best = i; } });
+        }
         if (!rows[best].classList.contains("is-on")) showRow(best);
       });
     }, { passive: true });
@@ -175,6 +196,37 @@
     const day = form.elements.day;
     const t = new Date();
     day.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+    const days = $("[data-days]", form);
+    if (days) {
+      const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const mark = () => $$("button", days).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.day ? b.dataset.day === day.value : b.dataset.other === "1")));
+      const start = now >= close ? 1 : 0;
+      for (let k = start; k < start + 4; k++) {
+        const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + k);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.day = iso(d);
+        b.innerHTML = `<b>${k === 0 ? "Bugün" : k === 1 ? "Yarın" : d.toLocaleDateString("tr-TR", { weekday: "long" })}</b><span>${d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" })}</span>`;
+        days.append(b);
+      }
+      const other = document.createElement("button");
+      other.type = "button";
+      other.dataset.other = "0";
+      other.innerHTML = "<b>Başka gün</b><span>Takvimden</span>";
+      days.append(other);
+      days.hidden = false;
+      form.classList.add("has-days");
+      days.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        e.preventDefault();
+        if (b.dataset.day) { day.value = b.dataset.day; other.dataset.other = "0"; form.classList.remove("pick-day"); }
+        else { other.dataset.other = "1"; day.value = ""; form.classList.add("pick-day"); day.focus(); try { day.showPicker(); } catch {} }
+        mark();
+        compose();
+      });
+      day.addEventListener("input", mark);
+    }
     form.addEventListener("input", compose);
     form.addEventListener("submit", (e) => { e.preventDefault(); send.click(); });
     document.addEventListener("click", (e) => {
@@ -187,11 +239,25 @@
   setClass(cls, false);
 
   // ---- phone: the booking button follows you, and steps aside at the form
-  const fab = $("[data-fab]"), book = $("#randevu");
-  if (fab && book) {
+  const book = $("#randevu");
+  if (dock && book) {
     let atForm = false;
-    new IntersectionObserver(([e]) => { atForm = e.isIntersecting; place(); }, { threshold: 0.12 }).observe(book);
-    const place = () => fab.classList.toggle("show", scrollY > innerHeight * 0.7 && !atForm);
-    addEventListener("scroll", place, { passive: true });
+    new IntersectionObserver(([e]) => { atForm = e.isIntersecting; placeDock(); }, { threshold: 0.12 }).observe(book);
+    placeDock = () => dock.classList.toggle("show", navOpen || (scrollY > innerHeight * 0.6 && !atForm));
+    addEventListener("scroll", placeDock, { passive: true });
+    placeDock();
   }
+
+  // ---- phone: side-scrolling rails show how far along you are
+  $$("[data-rail-bar]").forEach((bar) => {
+    const rail = bar.previousElementSibling, thumb = bar.firstElementChild;
+    const draw = () => {
+      const w = rail.clientWidth / rail.scrollWidth, max = rail.scrollWidth - rail.clientWidth;
+      thumb.style.width = `${Math.max(w, 0.12) * 100}%`;
+      thumb.style.transform = `translateX(${(max > 0 ? rail.scrollLeft / max : 0) * (bar.clientWidth - thumb.offsetWidth)}px)`;
+    };
+    rail.addEventListener("scroll", draw, { passive: true });
+    addEventListener("resize", draw);
+    draw();
+  });
 })();

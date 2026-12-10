@@ -32,6 +32,7 @@ const icon = {
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.800l4.500-1.200A8.800 8.800 0 1 0 12 3.200Z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/><path d="M9.300 8.700c-.400 1.200.400 2.900 1.800 4.300s3.100 2.200 4.300 1.800" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.500 6.500 18 12l-5.500 5.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.500z" fill="currentColor"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.200 3.800h3l1.500 4-2 1.400a11 11 0 0 0 6.100 6.100l1.400-2 4 1.500v3a2 2 0 0 1-2.200 2A16.200 16.200 0 0 1 4.200 6a2 2 0 0 1 2-2.200Z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></svg>',
   plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg>',
 };
 
@@ -47,7 +48,7 @@ const head = ({ title, description, path, preload = "" }) => `<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -77,6 +78,11 @@ const header = (home) => {
     <a href="${a("#atolye")}">Atölye</a>
     <a href="${a("#sorular")}">Sorular</a>
     <a href="${a("#randevu")}">Adres ve saatler</a>
+    <div class="nav-foot">
+      <p class="nav-open" data-open-long></p>
+      <p class="nav-addr">${brand.address}</p>
+      <a class="btn btn-line" href="${tel}">${icon.phone}<span>${brand.phone}</span></a>
+    </div>
   </nav>
   <div class="hd-act">
     <a class="hd-tel" href="${tel}">${brand.phone}</a>
@@ -86,7 +92,7 @@ const header = (home) => {
 </header>`;
 };
 
-const booking = () => `
+const booking = (picked = "") => `
 <section class="book" id="randevu">
   <div class="wrap book-grid">
     <div class="book-form" data-reveal>
@@ -96,7 +102,7 @@ const booking = () => `
       <form class="form" data-book novalidate>
         <label class="field"><span>Hizmet</span>
           <select name="service">
-            ${services.map((s) => `<option value="${esc(s.name)}">${s.name}</option>`).join("")}
+            ${services.map((s) => `<option value="${esc(s.name)}"${s.name === picked ? " selected" : ""}>${s.name}</option>`).join("")}
             <option value="${membership.name}">${membership.name}</option>
             <option value="Emin değilim, bakıp söyleyin">Emin değilim, bakıp söyleyin</option>
           </select>
@@ -104,7 +110,7 @@ const booking = () => `
         <fieldset class="field"><legend>Araç sınıfı</legend>${classSwitch()}</fieldset>
         <div class="field-row">
           <label class="field"><span>Araç (marka, model)</span><input name="car" type="text" autocomplete="off" placeholder="Örn. Corolla"></label>
-          <label class="field"><span>Gün</span><input name="day" type="date"></label>
+          <div class="field field-day"><span id="gun">Gün</span><div class="days" role="group" aria-labelledby="gun" data-days hidden></div><input name="day" type="date" aria-labelledby="gun"></div>
         </div>
         <div class="book-send">
           <a class="btn btn-wax btn-l" data-book-send href="${wa("Merhaba, Perdah'tan randevu almak istiyorum.")}" target="_blank" rel="noopener">${icon.wa}<span>WhatsApp'ta gönder</span></a>
@@ -159,7 +165,11 @@ const footer = (home) => {
     <p class="ft-credit">© 2026 · Tasarım ve yapım: <a href="https://yurdakul.net.tr/" rel="noopener">Yurdakul Studio</a></p>
   </div>
 </footer>
-<a class="fab" href="${a("#randevu")}" aria-label="Randevu al" data-fab>${icon.wa}<span>Randevu al</span></a>
+<div class="dock" data-dock>
+  <button class="dock-burger" type="button" aria-label="Menüyü aç" aria-expanded="false" data-burger><i></i><i></i></button>
+  <a class="dock-link" href="${a("#menu")}">Fiyatlar</a>
+  <a class="dock-cta" href="${a("#randevu")}">${icon.wa}<span>Randevu al</span></a>
+</div>
 <script src="${js}" defer></script>
 </body>
 </html>`;
@@ -249,6 +259,7 @@ ${header(true)}
           </a>
         </li>`).join("")}
       </ol>
+      <div class="menu-seg" data-menu-pin>${classSwitch()}</div>
       <div class="menu-stage" aria-hidden="true" data-stage>
         ${services.map((s, i) => `<figure class="stage-item${i === 0 ? " is-on" : ""}" data-stage-item="${i}">${video(s.media)}<figcaption><span>${String(i + 1).padStart(2, "0")}</span>${s.menu}</figcaption></figure>`).join("")}
       </div>
@@ -276,6 +287,7 @@ ${header(true)}
       </div>
     </article>`).join("")}
   </div>
+  <div class="rail-bar" aria-hidden="true" data-rail-bar><i></i></div>
 </section>
 
 <section class="club" id="uyelik">
@@ -311,6 +323,7 @@ ${reels.length ? `<section class="reels">
         <figcaption><b>${r.title}</b><span>${r.note}</span></figcaption>
       </figure>`).join("")}
     </div>
+    <div class="rail-bar" aria-hidden="true" data-rail-bar><i></i></div>
   </div>
 </section>` : ""}
 
@@ -422,7 +435,7 @@ ${header(false)}
   </div>
 </section>
 
-${booking()}
+${booking(s.name)}
 </main>
 ${footer(false)}`;
 };
