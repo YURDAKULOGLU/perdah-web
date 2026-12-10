@@ -1,11 +1,164 @@
 {
   "name": "Perdah Oto Bakım",
-  "role": { "tr": "Konsept çalışma · web sitesi, Reels, reklam seti", "en": "Concept work · website, Reels, ad set" },
+  "role": {
+    "tr": "Konsept çalışma · web sitesi, Reels, reklam seti",
+    "en": "Concept work · website, Reels, ad set"
+  },
   "detail": {
     "tr": "İstanbul'da uydurma bir oto bakım atölyesi için baştan sona kurulan marka: isim, logo, fiyatlı bakım menüsü, araç sınıfına göre değişen fiyatlar, üyelik ve WhatsApp'ta hazır gelen randevu mesajı.",
     "en": "A brand built end to end for an invented car care workshop in Istanbul: name, logo, a priced service menu that follows the vehicle class, a membership, and a booking message that arrives ready in WhatsApp."
   },
   "shot": "showcase/shot.webp",
   "logo": "showcase/logo.svg",
-  "plate": "dark"
+  "plate": "dark",
+  "accent": "#f2b632",
+  "reels": [
+    {
+      "id": "yikama",
+      "title": "Bir yıkama",
+      "video": "showcase/reels/yikama.mp4",
+      "poster": "showcase/reels/yikama.webp",
+      "seconds": 23.5
+    },
+    {
+      "id": "pasta-cila",
+      "title": "Aynı boya, bir gün sonra",
+      "video": "showcase/reels/pasta-cila.mp4",
+      "poster": "showcase/reels/pasta-cila.webp",
+      "seconds": 21.2
+    },
+    {
+      "id": "uyelik",
+      "title": "Perdah Üyelik",
+      "video": "showcase/reels/uyelik.mp4",
+      "poster": "showcase/reels/uyelik.webp",
+      "seconds": 12.6
+    }
+  ],
+  "ads": [
+    {
+      "id": "perdah-kis-2026/uyelik",
+      "headline": "Ayda 4 yıkama, 2.400 TL",
+      "text": "Ayda 4 iç-dış el yıkama 2.400 TL. Üç ayda bir hızlı cila ücretsiz, diğer işlemlerde %10 indirim. Maslak, Sarıyer.",
+      "description": "Perdah Üyelik",
+      "cta": "WhatsApp Mesajı Gönder",
+      "frames": [
+        {
+          "image": "showcase/ads/perdah-kis-2026/uyelik__ana__feed_4x5.webp",
+          "placement": "feed_4x5",
+          "unit": "ana"
+        },
+        {
+          "image": "showcase/ads/perdah-kis-2026/uyelik__ana__story_9x16.webp",
+          "placement": "story_9x16",
+          "unit": "ana"
+        }
+      ]
+    },
+    {
+      "id": "perdah-kis-2026/yikama",
+      "headline": "Elde yıkama, 45 dakika",
+      "text": "Köpüklü el yıkama, iç-dış 750 TL. 45 dakikada hazır. Fırçalı makine yok; köpük, sünger ve el var. Maslak, Sarıyer.",
+      "description": "İç-dış 750 TL",
+      "cta": "WhatsApp Mesajı Gönder",
+      "frames": [
+        {
+          "image": "showcase/ads/perdah-kis-2026/yikama__ana__feed_4x5.webp",
+          "placement": "feed_4x5",
+          "unit": "ana"
+        },
+        {
+          "image": "showcase/ads/perdah-kis-2026/yikama__ana__story_9x16.webp",
+          "placement": "story_9x16",
+          "unit": "ana"
+        }
+      ]
+    },
+    {
+      "id": "perdah-kis-2026/koruma",
+      "headline": "Seramik: 3 yıl garanti",
+      "text": "Seramik kaplama 18.000 TL'den, boya düzeltme dahil, 3 yıl garantili. Önce boyayı ölçer, fiyatı ondan sonra söyleriz.",
+      "description": "18.000 TL'den",
+      "cta": "WhatsApp Mesajı Gönder",
+      "frames": [
+        {
+          "image": "showcase/ads/perdah-kis-2026/koruma__ana__feed_4x5.webp",
+          "placement": "feed_4x5",
+          "unit": "ana"
+        },
+        {
+          "image": "showcase/ads/perdah-kis-2026/koruma__ana__story_9x16.webp",
+          "placement": "story_9x16",
+          "unit": "ana"
+        }
+      ]
+    },
+    {
+      "id": "perdah-kis-2026/ic-detay",
+      "headline": "Detaylı iç temizlik",
+      "text": "Detaylı iç temizlik 4.500 TL'den. Koltuk, tavan, taban, torpido, düğme araları. 6 saat sürer; sabah bırakın, akşam alın.",
+      "description": "4.500 TL'den",
+      "cta": "WhatsApp Mesajı Gönder",
+      "frames": [
+        {
+          "image": "showcase/ads/perdah-kis-2026/ic-detay__ana__feed_4x5.webp",
+          "placement": "feed_4x5",
+          "unit": "ana"
+        },
+        {
+          "image": "showcase/ads/perdah-kis-2026/ic-detay__ana__story_9x16.webp",
+          "placement": "story_9x16",
+          "unit": "ana"
+        }
+      ]
+    },
+    {
+      "id": "perdah-kis-2026/marka",
+      "headline": "Perdah Oto Bakım, Maslak",
+      "text": "Yıkamadan PPF'e oto bakımın hepsi tek atölyede. Ne yapılacağını, kaç saat süreceğini ve fiyatını baştan söyleriz.",
+      "description": "İyi bakılan araba belli olur.",
+      "cta": "WhatsApp Mesajı Gönder",
+      "frames": [
+        {
+          "image": "showcase/ads/perdah-kis-2026/marka__ana__feed_4x5.webp",
+          "placement": "feed_4x5",
+          "unit": "ana"
+        },
+        {
+          "image": "showcase/ads/perdah-kis-2026/marka__ana__story_9x16.webp",
+          "placement": "story_9x16",
+          "unit": "ana"
+        }
+      ]
+    },
+    {
+      "id": "perdah-kis-2026/koruma-2",
+      "headline": "Boya koruma, sırayla",
+      "text": "Ölçüm, pasta cila, seramik, PPF. Aracınıza hangisi lazımsa onu yaparız.",
+      "description": "Maslak, Sarıyer",
+      "cta": "WhatsApp Mesajı Gönder",
+      "frames": [
+        {
+          "image": "showcase/ads/perdah-kis-2026/koruma__adim-1__carousel_1x1.webp",
+          "placement": "carousel_1x1",
+          "unit": "adim-1"
+        },
+        {
+          "image": "showcase/ads/perdah-kis-2026/koruma__adim-2__carousel_1x1.webp",
+          "placement": "carousel_1x1",
+          "unit": "adim-2"
+        },
+        {
+          "image": "showcase/ads/perdah-kis-2026/koruma__adim-3__carousel_1x1.webp",
+          "placement": "carousel_1x1",
+          "unit": "adim-3"
+        },
+        {
+          "image": "showcase/ads/perdah-kis-2026/koruma__adim-4__carousel_1x1.webp",
+          "placement": "carousel_1x1",
+          "unit": "adim-4"
+        }
+      ]
+    }
+  ]
 }
